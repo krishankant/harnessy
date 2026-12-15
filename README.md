@@ -5,6 +5,8 @@
 [![Protocol](https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-008080.svg)](lessons/week9-mcp.md)
 [![Tests](https://img.shields.io/badge/tests-offline%20pytest%20suite-2ea44f.svg)](#cli--commands-cheat-sheet)
 
+**Read the course as a website: <https://krishankant.github.io/harnessy/>**
+
 **[8-Week Learning Plan](LEARNING_PLAN.md)** · **[What is a Harness?](docs/what-is-a-harness.md)** · **[System Architecture](docs/architecture.md)** · **[Failure Gallery](docs/failures.md)** · **[Documentation Hub](docs/README.md)**
 
 ---

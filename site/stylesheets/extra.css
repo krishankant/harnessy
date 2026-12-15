@@ -1,0 +1,2 @@
+/* Wide tables scroll inside themselves, never the page (phone widths). */
+.md-typeset table:not([class]) { display: block; overflow-x: auto; }

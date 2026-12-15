@@ -1,0 +1,88 @@
+site_name: harnessy
+site_description: A minimal, production-minded Python agent harness you build yourself, one week at a time, across Anthropic, OpenAI and local Ollama models.
+site_url: https://krishankant.github.io/harnessy/
+repo_url: https://github.com/krishankant/harnessy
+repo_name: krishankant/harnessy
+edit_uri: edit/main/
+docs_dir: site
+site_dir: _site
+strict: true
+# site/ is symlinks; watch the real folders so `mkdocs serve` rebuilds on edits
+watch: [README.md, LEARNING_PLAN.md, lessons, docs]
+# planning notes for the course's own development, not course content
+exclude_docs: |
+  superpowers/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep-purple
+      accent: amber
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep-purple
+      accent: amber
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+
+extra_css: [stylesheets/extra.css]
+hooks: [site_hooks/links.py]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: README.md
+  - Learning plan: LEARNING_PLAN.md
+  - Lessons:
+      - "Week 1: One interface for every model": lessons/week1-model-interface.md
+      - "Week 2: The agent loop": lessons/week2-agent-loop.md
+      - "Week 3: Tools": lessons/week3-tools.md
+      - "Week 4: Context and memory": lessons/week4-context-and-memory.md
+      - "Week 5: Traces and evals": lessons/week5-traces-and-evals.md
+      - "Week 6: Control flow: hooks, approvals, subagents, planning": lessons/week6-control-flow.md
+      - "Week 7: Production concerns": lessons/week7-production.md
+      - "Week 8: Capstone — prove it's generic": lessons/week8-capstone.md
+      - "Week 9 (bonus): Tools from anywhere with MCP": lessons/week9-mcp.md
+  - Reference:
+      - docs/README.md
+      - "harnessy architecture": docs/architecture.md
+      - "Claude Code hooks: the same idea, across a process boundary": docs/claude-code-hooks.md
+      - "Traces in Claude Code: the session JSONL and how to read it": docs/claude-code-traces.md
+      - "harnessy and Claude Code: the same harness, at two sizes": docs/claude-code.md
+      - "Beginner's Guide to Claude Tool Use": docs/claude-tool-use-guide-v2.md
+      - "A gallery of failures": docs/failures.md
+      - "Function Calling vs. MCP: One Tool, Built Both Ways": docs/function-calling-vs-mcp.md
+      - "Hooks: changing the loop without editing it": docs/hooks.md
+      - "MCP Under the Hood: stdio and JSON-RPC": docs/mcp-under-the-hood.md
+      - "Memory: what an agent remembers, and where it lives": docs/memory.md
+      - "Model interfaces: OpenAI vs Anthropic": docs/model-interfaces.md
+      - "OpenAI hooks: Codex and the Agents SDK": docs/openai-hooks.md
+      - "Beginner's Guide to OpenAI Tool Use": docs/openai-tool-use-guide.md
+      - "The sandbox: letting an agent run commands without trusting it": docs/sandbox.md
+      - "Skills: instructions the agent loads when it needs them": docs/skills.md
+      - "Subagents: who decides, and how": docs/subagents.md
+      - "The todo list: how an agent plans": docs/todo.md
+      - "Reading real traces": docs/traces.md
+      - "The lethal trifecta: keeping an agent from leaking your data": docs/trifecta.md
+      - "What is a harness?": docs/what-is-a-harness.md

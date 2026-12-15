@@ -1,0 +1,42 @@
+# Publish the course to GitHub Pages: https://krishankant.github.io/harnessy/
+# Built strict, so a broken link or nav entry fails the deploy instead of shipping.
+# Locally: uv run --with "mkdocs>=1.6,<2" --with "mkdocs-material>=9.5,<10" mkdocs serve
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/configure-pages@v6.0.0
+      - name: build the site
+        run: uv run --no-project --with "mkdocs>=1.6,<2" --with "mkdocs-material>=9.5,<10" mkdocs build --strict
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1

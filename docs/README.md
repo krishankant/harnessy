@@ -131,4 +131,4 @@ Clone the repository and open these standalone HTML files directly in your brows
 | **[`architecture-archify.html`](architecture-archify.html)** | Interactive system architecture explorer with guided views, search, zoom, trace motion, and dark/light themes (generated from `architecture.archify.json`). |
 | **[`anatomy.html`](anatomy.html)** | Interactive "Harness as a Body" explorer mapping every layer to an organ, a second everyday analogy, what breaks without it, and where the metaphor breaks. |
 | **[`memory-infographic.html`](memory-infographic.html)** | Interactive visual guide to the four kinds of agent memory, context window compaction, and production failure modes. |
-| **[`claude-code-traces-infographic.html`](claude-code-traces-infographic.html)** | Interactive visual map of Claude Code's session JSONL format and record linking. |
+| **[`claude-code-traces-infographic.png`](claude-code-traces-infographic.png)** | Visual map of Claude Code's session JSONL format and record linking. |
